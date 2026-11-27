@@ -33,7 +33,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Jost:wght@400..700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Jost:wght@400..700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -41,7 +41,7 @@
         extend: {
           colors: { black: '#0d0d0d', white: '#fafafa' },
           fontFamily: {
-            serif: ["'Bricolage Grotesque'", "serif"],
+            serif: ["'Cormorant Garamond'", "serif"],
             sans:  ["'Jost'", "'Segoe UI'", "system-ui", "sans-serif"]
           }
         }
@@ -111,7 +111,7 @@
     .gv-kicker { font-size: 1.45cqw; letter-spacing: .3em; text-transform: uppercase; color: #555; text-align: right; line-height: 1.6; }
     .gv-gift {
       flex: 1; display: flex; flex-direction: column; justify-content: center; min-height: 0; overflow: hidden;
-      font-family: 'Bricolage Grotesque', serif; font-weight: 600; line-height: 1.12; padding: 1.2cqw 0;
+      font-family: 'Cormorant Garamond', serif; font-weight: 600; line-height: 1.12; padding: 1.2cqw 0;
     }
     .gv-gift-empty { font-size: 4.6cqw; color: #9a9a9a; font-style: italic; font-weight: 400; }
     .gv-amount { font-size: 13.5cqw; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
@@ -131,7 +131,7 @@
     .gv-line.is-filled::before { transform: scaleX(1); }
     .gv-lab { font-size: 1.35cqw; letter-spacing: .24em; text-transform: uppercase; color: #555; flex-shrink: 0; }
     .gv-val {
-      font-family: 'Bricolage Grotesque', serif; font-weight: 600; font-size: 3.6cqw; line-height: 1.2;
+      font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 3.6cqw; line-height: 1.2;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1;
     }
     .gv-val:empty::before { content: attr(data-ph); color: #9a9a9a; font-style: italic; font-weight: 400; }
@@ -148,8 +148,6 @@
     }
     .gv-seal::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; border: 1px dashed rgba(13,13,13,.5); }
     .gv-flip.is-complete .gv-seal { opacity: 1; transform: rotate(-12deg); }
-    /* con il timbro visibile il nome del regalo non deve finirci sotto */
-    .gv-flip.is-complete .gv-gift { padding-right: 18cqw; }
 
     /* Riflesso che segue il puntatore */
     .gv-shine {
@@ -164,7 +162,7 @@
     .gv-back .gv-kicker { text-align: left; }
     .gv-dedica {
       flex: 1; display: flex; align-items: center; min-height: 0; overflow: hidden;
-      font-family: 'Bricolage Grotesque', serif; font-style: italic; font-weight: 400;
+      font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 400;
       font-size: 4.6cqw; line-height: 1.25; padding: 1cqw 0;
     }
     .gv-dedica.is-empty { color: #9a9a9a; }
@@ -215,7 +213,7 @@
     /* ── Modulo ── */
     .gv-form fieldset { border: 0; padding: 0 0 2.25rem; margin: 0 0 2.25rem; border-bottom: 1px solid rgba(13,13,13,.12); }
     .gv-form fieldset:last-of-type { border-bottom: 0; margin-bottom: 1.5rem; padding-bottom: 0; }
-    .gv-form legend { display: flex; align-items: baseline; gap: .8rem; margin-bottom: 1.4rem; font-family: 'Bricolage Grotesque', serif; font-weight: 600; font-size: clamp(1.6rem, 2.8vw, 2.1rem); line-height: 1.1; }
+    .gv-form legend { display: flex; align-items: baseline; gap: .8rem; margin-bottom: 1.4rem; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(1.6rem, 2.8vw, 2.1rem); line-height: 1.1; }
     .gv-form legend .gv-check {
       width: 1.35rem; height: 1.35rem; flex-shrink: 0; align-self: center; border: 1px solid #0d0d0d; border-radius: 50%;
       display: inline-flex; align-items: center; justify-content: center; transition: background-color .4s ease, color .4s ease;
@@ -265,11 +263,24 @@
     .chip:active { transform: scale(.97); }
     .chips-empty { font-size: .9rem; opacity: .6; padding: 1rem 0; }
 
+    /* Quantità: compare accanto al servizio scelto (es. 5 tagli) */
+    .chip-wrap { display: inline-flex; align-items: stretch; animation: inkIn .5s var(--ease) both; animation-delay: calc(var(--i, 0) * 22ms); }
+    .chip-wrap .chip { animation: none; }
+    .chip-wrap.on .chip { border-right-color: rgba(250,250,250,.25); }
+    .qty { display: inline-flex; align-items: stretch; background: #0d0d0d; color: #fafafa; border: 1px solid #0d0d0d; border-left: 0; animation: qtyIn .35s var(--ease) both; }
+    .qty button { width: 2.15rem; display: inline-flex; align-items: center; justify-content: center; background: none; border: 0; color: inherit; cursor: pointer; font-size: 1.05rem; line-height: 1; transition: background-color .2s ease; }
+    .qty button:hover { background: rgba(250,250,250,.14); }
+    .qty button:disabled { opacity: .3; cursor: default; background: none; }
+    .qty button:focus-visible { outline: 2px solid #fafafa; outline-offset: -4px; }
+    .qty output { min-width: 1.6rem; display: inline-flex; align-items: center; justify-content: center; font-weight: 600; font-size: .9rem; font-variant-numeric: tabular-nums; }
+    @keyframes qtyIn { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .qty, .chip-wrap { animation: none; } }
+
     .amounts { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin-bottom: .75rem; }
     @media (min-width: 560px) { .amounts { grid-template-columns: repeat(5, 1fr); } }
     .amount-btn {
       min-height: 3.2rem; border: 1px solid rgba(13,13,13,.28); background: #fff; cursor: pointer;
-      font-family: 'Bricolage Grotesque', serif; font-weight: 600; font-size: 1.35rem;
+      font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 1.35rem;
       transition: background-color .3s ease, color .3s ease, border-color .3s ease;
     }
     .amount-btn:hover { border-color: #0d0d0d; }
@@ -284,7 +295,7 @@
     .gv-total { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 1rem 1.1rem; margin-top: 1.25rem; border: 1px solid rgba(13,13,13,.14); background: #f1f1f0; }
     .gv-total[hidden] { display: none; }
     .gv-total-lab { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; opacity: .65; }
-    .gv-total-val { font-family: 'Bricolage Grotesque', serif; font-weight: 700; font-size: 1.4rem; }
+    .gv-total-val { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 1.4rem; }
     .gv-total-note { font-size: .78rem; opacity: .65; margin-top: .35rem; }
 
     #submit-btn:disabled { opacity: .35; cursor: not-allowed; }
@@ -296,11 +307,10 @@
       .gv-flip { transition-duration: .01ms; }
     }
   </style>
-  <link rel="stylesheet" href="hbr.css?v=20261115h" />
-  <script src="hbr-sub.js?v=20261115h"></script>
-  <script src="hbr-fx.js?v=20261115h" defer></script>
-  <script src="SERVIZI_DONNA.js?v=20261115h"></script>
-  <script src="SERVIZI_UOMO.js?v=20261115h"></script>
+  <link rel="stylesheet" href="hbr.css" />
+  <script src="hbr-sub.js"></script>
+  <script src="SERVIZI_DONNA.js"></script>
+  <script src="SERVIZI_UOMO.js"></script>
 </head>
 
 <body>
@@ -548,7 +558,7 @@
 
     <!-- Invito finale -->
     <div class="ft-cta">
-      <p class="ft-cta-title">Il tuo prossimo look <br>inizia da qui.</p>
+      <p class="ft-cta-title">Il tuo prossimo look<br>inizia da qui.</p>
       <div class="ft-cta-btns">
         <a href="index.html#booking" class="btn btn-light">Prenota un appuntamento</a>
         <a href="buoni.html" class="btn btn-ghost-light">Regala un buono</a>
@@ -618,7 +628,9 @@ var SERVICES = {
 var $ = function(id) { return document.getElementById(id); };
 var MODE = 'trattamento';
 var currentSesso = '';
-var chosen = [];
+var chosen = [];          /* servizi scelti, nell'ordine */
+var qty = {};             /* quante volte per servizio: { "Taglio Completo": 5 } */
+var QTY_MAX = 20;
 var reduceMotion = window.HBR ? window.HBR.reduceMotion : false;
 
 function esc(s) {
@@ -633,7 +645,7 @@ Array.prototype.forEach.call(document.querySelectorAll('input[name="b-sesso-r"]'
   r.addEventListener('change', function() {
     currentSesso = r.value;
     $('b-sesso').value = r.value;
-    chosen = [];
+    chosen = []; qty = {};
     renderChips();
     update();
   });
@@ -659,20 +671,55 @@ function renderChips() {
     box.innerHTML = '<p class="chips-empty">Il listino non è disponibile in questo momento: scegli "Un importo".</p>';
     return;
   }
-  box.innerHTML = list.map(function(s, i) {
-    var on = chosen.indexOf(s.nome) !== -1;
-    return '<button type="button" class="chip" style="--i:' + i + '" aria-pressed="' + on + '" data-nome="' + esc(s.nome) + '">'
-      + esc(s.nome) + ' <small>' + esc(s.prezzo) + '</small></button>';
-  }).join('');
+  box.innerHTML = list.map(chipHTML).join('');
+}
+
+function chipHTML(s, i) {
+  var on = chosen.indexOf(s.nome) !== -1, n = qty[s.nome] || 1;
+  return '<span class="chip-wrap' + (on ? ' on' : '') + '" style="--i:' + i + '" data-nome="' + esc(s.nome) + '">'
+    + '<button type="button" class="chip" aria-pressed="' + on + '">' + esc(s.nome) + ' <small>' + esc(s.prezzo) + '</small></button>'
+    + (on
+      ? '<span class="qty" role="group" aria-label="Quante volte: ' + esc(shortName(s.nome)) + '">'
+        + '<button type="button" data-act="-" aria-label="Uno in meno">&minus;</button>'
+        + '<output aria-live="polite">' + n + '</output>'
+        + '<button type="button" data-act="+" aria-label="Uno in più"' + (n >= QTY_MAX ? ' disabled' : '') + '>+</button>'
+        + '</span>'
+      : '')
+    + '</span>';
+}
+
+/* aggiorna solo la pillola toccata, senza far ripartire l'animazione delle altre */
+function refreshChip(wrap) {
+  var nome = wrap.getAttribute('data-nome');
+  var list = SERVICES[currentSesso.toLowerCase()] || [];
+  var svc = list.filter(function(s) { return s.nome === nome; })[0];
+  if (!svc) return;
+  var tmp = document.createElement('div');
+  tmp.innerHTML = chipHTML(svc, 0);
+  var fresh = tmp.firstChild;
+  fresh.style.animation = 'none';
+  wrap.parentNode.replaceChild(fresh, wrap);
+  return fresh;
 }
 
 $('trattamenti-container').addEventListener('click', function(e) {
-  var chip = e.target.closest('.chip');
-  if (!chip) return;
-  var nome = chip.getAttribute('data-nome');
+  var wrap = e.target.closest('.chip-wrap');
+  if (!wrap) return;
+  var nome = wrap.getAttribute('data-nome');
   var i = chosen.indexOf(nome);
-  if (i === -1) chosen.push(nome); else chosen.splice(i, 1);
-  chip.setAttribute('aria-pressed', i === -1 ? 'true' : 'false');
+  var act = e.target.closest('[data-act]');
+  var focusSel = null;
+  if (act) {
+    var n = (qty[nome] || 1) + (act.getAttribute('data-act') === '+' ? 1 : -1);
+    if (n < 1) { chosen.splice(i, 1); delete qty[nome]; focusSel = '.chip'; }
+    else { qty[nome] = Math.min(n, QTY_MAX); focusSel = '[data-act="' + act.getAttribute('data-act') + '"]'; }
+  } else if (e.target.closest('.chip')) {
+    if (i === -1) { chosen.push(nome); qty[nome] = 1; } else { chosen.splice(i, 1); delete qty[nome]; }
+    focusSel = '.chip';
+  } else return;
+  var fresh = refreshChip(wrap);
+  var f = fresh && fresh.querySelector(focusSel);
+  if (f && !f.disabled) f.focus(); else if (fresh) fresh.querySelector('.chip').focus();
   update();
 });
 
@@ -818,7 +865,8 @@ function estimate() {
     var svc = services.filter(function(s) { return s.nome === nome; })[0];
     var p = svc ? parseEuro(svc.prezzo) : null;
     if (!p) { hasUnknown = true; return; }
-    totalMin += p.min; totalMax += p.max;
+    var n = qty[nome] || 1;
+    totalMin += p.min * n; totalMax += p.max * n;
     if (p.isRange) hasRange = true;
     if (p.isPartial) hasPartial = true;
   });
@@ -869,16 +917,17 @@ function renderGift() {
     countTo($('gv-amount'), v);
     return;
   }
-  var key = chosen.join('|');
+  var key = chosen.map(function(n) { return (qty[n] || 1) + 'x' + n; }).join('|');
   if (key === lastGiftKey) return;
   var prev = lastGiftKey ? lastGiftKey.split('|') : [];
+  var keys = key.split('|');
   lastGiftKey = key;
   if (!chosen.length) { gift.innerHTML = '<span class="gv-gift-empty">Scegli il regalo</span>'; return; }
   var est = estimate();
-  var names = chosen.map(shortName);
+  var names = chosen.map(function(n) { return giftLabel(n, qty[n] || 1); });
   var body = names.length <= 4
     ? '<ul class="gv-items">' + names.map(function(n, i) {
-        var isNew = prev.indexOf(chosen[i]) === -1;
+        var isNew = prev.indexOf(keys[i]) === -1;
         return '<li' + (isNew ? '' : ' style="animation:none"') + '>' + esc(n) + '</li>';
       }).join('') + '</ul>'
     : '<p class="gv-flow">' + names.map(esc).join(' · ') + '</p>';
@@ -886,6 +935,15 @@ function renderGift() {
 }
 
 function shortName(n) { return n.replace(/\s*\(.*?\)\s*/g, ' ').replace(/\s+/g, ' ').trim(); }
+
+/* Nome sul buono: "Taglio Completo" oppure, se regalato più volte, "5 Tagli Completi"
+   (il plurale è nel listino, campo "plurale"; se manca: "5 × Taglio Completo") */
+function giftLabel(nome, n) {
+  if (n <= 1) return shortName(nome);
+  var all = SERVICES.donna.concat(SERVICES.uomo);
+  var svc = all.filter(function(s) { return s.nome === nome; })[0];
+  return svc && svc.plurale ? n + ' ' + shortName(svc.plurale) : n + ' × ' + shortName(nome);
+}
 
 /* ════════════════════════
    RIDIMENSIONAMENTO TESTI ANTEPRIMA
@@ -982,6 +1040,7 @@ function update() {
    INVIO WHATSAPP (solo messaggio)
    Il formato del messaggio è letto da gestione-buoni.html per
    compilare il buono: se cambi le etichette, aggiornale anche lì.
+   Più volte lo stesso servizio: "Trattamento: 5 x Taglio Completo, Piega …"
 ════════════════════════ */
 $('buono-form').addEventListener('submit', function(e) {
   e.preventDefault();
@@ -993,7 +1052,7 @@ $('buono-form').addEventListener('submit', function(e) {
   var nomeDestinatario = sesso === 'Donna' ? 'Veruska' : 'Max';
 
   var trattamentoText = MODE === 'trattamento'
-    ? 'Trattamento: ' + chosen.join(', ')
+    ? 'Trattamento: ' + chosen.map(function(n) { return (qty[n] > 1 ? qty[n] + ' x ' : '') + n; }).join(', ')
     : 'Importo: ' + val('b-accredito') + '€';
 
   var msg = 'Ciao ' + nomeDestinatario + ', sono ' + nome + ',\n'
@@ -1009,6 +1068,6 @@ $('buono-form').addEventListener('submit', function(e) {
 
 update();
 </script>
-<script src="cookie-banner.js?v=20261115h"></script>
+<script src="cookie-banner.js"></script>
 </body>
 </html>
