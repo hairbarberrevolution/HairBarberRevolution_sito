@@ -19,7 +19,7 @@ window.SERVIZI_DONNA_DATA = [
   { "nome": "Piega Phon Corta (Compreso Shampoo+Maschera)", "prezzo": "€15,00", "plurale": "Pieghe Phon Corte" },
   { "nome": "Piega Phon Media (Compreso Shampoo+Maschera)", "prezzo": "€18,00", "plurale": "Pieghe Phon Medie" },
   { "nome": "Piega Phon Lunga (Compreso Shampoo+Maschera)", "prezzo": "€20,00", "plurale": "Pieghe Phon Lunghe" },
-  { "nome": "Passaggio di piatra - Piega Phon", "prezzo": "€15,00", "plurale": "Passaggi di piastra - Piega Phon" },
+  { "nome": "Passaggio di piastra - Piega Phon", "prezzo": "€15,00", "plurale": "Passaggi di piastra - Piega Phon" },
   { "nome": "Cerimoniale Dott. Solari - Cura della cute", "prezzo": "€20,00 + Costo Piega", "plurale": "Cerimoniali Dott. Solari - Cura della cute" },
   { "nome": "Permanente", "prezzo": "da €40,00", "plurale": "Permanenti" },
   { "nome": "Extension SeiSeta (Varie Tecniche)", "prezzo": "Tramite consulenza e preventivo", "plurale": "Extension SeiSeta" },
